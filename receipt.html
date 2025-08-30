@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Receipt</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <style>
+    body { background: #f0f2f5; font-family: Arial, sans-serif; }
+    .receipt { max-width: 480px; margin: 40px auto; background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1); }
+    .receipt h2 { margin-top: 0; }
+    .receipt p { margin: 6px 0; }
+    .print { display:block; margin: 20px auto; padding:10px 16px; border:none; border-radius:8px; background:#2563eb; color:#fff; font-weight:600; cursor:pointer; }
+    .print:hover { filter:brightness(0.95); }
+  </style>
+</head>
+<body>
+  <div class="receipt" id="receipt">
+    Loading receipt...
+  </div>
+  <button class="print" onclick="window.print()">Print</button>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="scripts/firebase-config.js"></script>
+
+  <script>
+    const db = firebase.firestore();
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+
+    async function loadReceipt() {
+      if (!id) {
+        document.getElementById('receipt').textContent = 'No receipt ID provided';
+        return;
+      }
+      const doc = await db.collection('bills').doc(id).get();
+      if (!doc.exists) {
+        document.getElementById('receipt').textContent = 'Receipt not found';
+        return;
+      }
+      const b = doc.data();
+      document.getElementById('receipt').innerHTML = `
+        <h2>Gym Receipt</h2>
+        <p><b>Receipt #:</b> ${b.receiptNo}</p>
+        <p><b>Member:</b> ${b.memberName || b.memberId}</p>
+        <p><b>Amount:</b> ₹${b.amount}</p>
+        <p><b>Status:</b> ${b.status}</p>
+        <p><b>Due Date:</b> ${new Date(b.dueDate).toDateString()}</p>
+        <p><b>Created:</b> ${new Date(b.createdAt).toLocaleString()}</p>
+        ${b.paidAt ? `<p><b>Paid At:</b> ${new Date(b.paidAt).toLocaleString()}</p>` : ''}
+      `;
+    }
+
+    loadReceipt();
+  </script>
+</body>
+</html>

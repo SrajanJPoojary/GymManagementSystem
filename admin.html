@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Admin Dashboard</h1>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Members</h2>
+      <form id="memberForm">
+        <input id="m_name" placeholder="Name" required>
+        <input id="m_email" type="email" placeholder="Email" required>
+        <input id="m_phone" placeholder="Phone">
+        <select id="m_package"></select>
+        <button type="submit">Add/Update</button>
+      </form>
+      <div id="membersList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Packages</h2>
+      <form id="pkgForm">
+        <input id="p_title" placeholder="Title" required>
+        <input id="p_price" type="number" placeholder="Price" required>
+        <input id="p_duration" type="number" placeholder="Duration (days)" required>
+        <input id="p_features" placeholder="Comma-separated features">
+        <button type="submit">Save Package</button>
+      </form>
+      <div id="packagesList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Billing</h2>
+      <form id="billForm">
+        <select id="b_member"></select>
+        <input id="b_amount" type="number" placeholder="Amount" required>
+        <input id="b_due" type="date" required>
+        <button type="submit">Create Bill</button>
+      </form>
+      <div id="billsList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Monthly Notifications</h2>
+      <form id="noteForm">
+        <input id="n_title" placeholder="Title" required>
+        <input id="n_message" placeholder="Message" required>
+        <button type="submit">Send to All Members</button>
+      </form>
+      <div id="notesList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Diet & Supplements</h2>
+      <form id="dietForm">
+        <input id="d_plan" placeholder="Diet plan text" required>
+        <button type="submit">Add Diet</button>
+      </form>
+      <form id="suppForm">
+        <input id="s_name" placeholder="Supplement name" required>
+        <input id="s_price" type="number" placeholder="Price" required>
+        <input id="s_stock" type="number" placeholder="Stock" required>
+        <button type="submit">Add Supplement</button>
+      </form>
+      <div id="dietList"></div>
+      <div id="suppList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Reports</h2>
+      <button id="exportMembersCsv">Export Members CSV</button>
+      <button id="exportBillsCsv">Export Bills CSV</button>
+    </section>
+  </main>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <script src="scripts/firebase-config.js"></script>
+  <script src="scripts/utils.js"></script>
+  <script src="scripts/logging.js"></script>
+  <script src="scripts/billing.js"></script>
+  <script src="scripts/notifications.js"></script>
+  <script src="scripts/reports.js"></script>
+  <script src="scripts/admin.js"></script>
+</body>
+</html>

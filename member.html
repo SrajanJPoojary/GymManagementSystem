@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Member Dashboard</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Welcome, Member</h1>
+    <button id="logoutBtn">Logout</button>
+  </header>
+  <main class="grid">
+    <section class="card">
+      <h2>My Bills</h2>
+      <div id="myBills"></div>
+    </section>
+    <section class="card">
+      <h2>Notifications</h2>
+      <div id="myNotes"></div>
+    </section>
+    <section class="card">
+      <h2>Diet Plans</h2>
+      <div id="diet"></div>
+    </section>
+    <section class="card">
+      <h2>Supplements</h2>
+      <div id="supplements"></div>
+    </section>
+  </main>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <script src="scripts/firebase-config.js"></script>
+  <script src="scripts/utils.js"></script>
+  <script src="scripts/logging.js"></script>
+  <script src="scripts/member.js"></script>
+</body>
+</html>
